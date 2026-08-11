@@ -1,0 +1,2 @@
+package com.callsync.app
+object PhoneNormalizer{private val d="۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩";fun normalize(raw:String?):String?{var s=raw?.trim()?.map{val i=d.indexOf(it);if(i<0)it else ('0'.code+i%10).toChar()}?.joinToString("")?.replace(Regex("""[\s()\-]+"""),"")?:return null;s=when{Regex("""09\d{9}""").matches(s)->"+98"+s.drop(1);Regex("""00989\d{9}""").matches(s)->"+"+s.drop(2);else->s};return s.takeIf{Regex("""\+989\d{9}""").matches(it)}}}

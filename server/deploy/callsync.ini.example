@@ -1,0 +1,12 @@
+[database]
+host = "127.0.0.1"
+port = 3306
+name = "callsync"
+user = "callsync_app"
+password = "CHANGE_ME"
+[api]
+token_sha256 = "SHA256_OF_RANDOM_TOKEN"
+[admin]
+username = "admin"
+password_hash = "PASSWORD_HASH"
+

@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+keystore.properties
+.idea/
+server/config.ini
+dist/*.apk
+*.sql.gz
+
