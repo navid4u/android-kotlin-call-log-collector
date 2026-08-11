@@ -2,9 +2,12 @@
 **/build/
 local.properties
 *.jks
+signing/
+release-credentials.txt
 keystore.properties
 .idea/
 server/config.ini
 dist/*.apk
 *.sql.gz
-
+build-release*.log
+dist/*.tar.gz

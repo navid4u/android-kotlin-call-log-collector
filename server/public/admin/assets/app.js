@@ -1,0 +1,6 @@
+document.querySelector('.menu')?.addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+const savedTheme=localStorage.getItem('callsync-theme')||'system';const systemDark=matchMedia('(prefers-color-scheme: dark)').matches;const applyTheme=theme=>{document.documentElement.dataset.theme=theme==='system'?(systemDark?'dark':'light'):theme;localStorage.setItem('callsync-theme',theme)};applyTheme(savedTheme);document.querySelectorAll('.theme-toggle').forEach(button=>button.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')));
+document.querySelectorAll('[data-confirm]').forEach(button=>button.addEventListener('click',event=>{if(!confirm(button.dataset.confirm))event.preventDefault()}));
+const all=document.querySelector('[data-check-all]');if(all)all.addEventListener('change',()=>document.querySelectorAll('[name="phones[]"]').forEach(box=>box.checked=all.checked));
+document.querySelectorAll('[data-modal-open]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.modalOpen)?.showModal()));
+document.querySelectorAll('[data-modal-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog')?.close()));

@@ -55,12 +55,29 @@ class SecureSettings(context: Context) {
             preferences.edit().putString(URL, value.trimEnd('/')).apply()
         }
 
+    var includeMissed: Boolean
+        get() = preferences.getBoolean(MISSED, false)
+        set(value) { preferences.edit().putBoolean(MISSED, value).apply() }
+
+    var batchSize: Int
+        get() = preferences.getInt(BATCH, 500).takeIf { it in setOf(250, 500, 1000) } ?: 500
+        set(value) { preferences.edit().putInt(BATCH, value).apply() }
+
+    var themeMode: String
+        get() = preferences.getString(THEME, "system") ?: "system"
+        set(value) { preferences.edit().putString(THEME, value).apply() }
+
+    fun hasToken(): Boolean = token()?.isNotBlank() == true
+
     private companion object {
         const val KEY_ALIAS = "callsync"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val TOKEN = "token"
         const val IV = "iv"
         const val URL = "url"
+        const val MISSED = "include_missed"
+        const val BATCH = "batch_size"
+        const val THEME = "theme_mode"
         const val DEFAULT_URL = "https://193.105.234.61"
     }
 }

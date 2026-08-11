@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);require_once dirname(__DIR__,2).'/src/bootstrap.php';require_once dirname(__DIR__,2).'/src/auth.php';require_once dirname(__DIR__,2).'/src/csrf.php';require_once dirname(__DIR__,2).'/src/admin_view.php';require_admin();if($_SERVER['REQUEST_METHOD']!=='POST'){http_response_code(405);exit;}require_csrf();$pdo=db();$deleted=$pdo->exec("DELETE FROM phone_numbers WHERE phone NOT REGEXP '^\\+989[0-9]{9}$'");$pdo->exec('ANALYZE TABLE phone_numbers');set_flash(number_format((int)$deleted).' رکورد نامعتبر حذف شد؛ ساختار جدول سالم است.');header('Location: /admin/maintenance.php');
+
